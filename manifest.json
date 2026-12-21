@@ -1,0 +1,20 @@
+
+{
+  "name": "Hiquean Tech Academy",
+  "short_name": "Hiquean",
+  "description": "Learn Robotics, Electronics, Science and Mathematics.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
