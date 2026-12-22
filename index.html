@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Hiquean Tech Academy — free written courses in electronics, robotics, science and mathematics.">
+<title>Hiquean Tech Academy | Learn • Build • Innovate</title>
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#071426;--panel:#0d2038;--panel2:#102943;--cyan:#20d9f5;--blue:#3188ff;--text:#edf7ff;--muted:#a8bfd2;--line:#24415d;--good:#5ee0b5;--danger:#ff9b9b;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 0%,#10375a 0,transparent 28%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#071426ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.3px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),#2676ff);display:grid;place-items:center;color:#061426;font-weight:900;font-size:20px}
+.links{display:flex;gap:20px;align-items:center;color:var(--muted);font-size:14px}.links a:hover{color:var(--cyan)}.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:7px 11px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:11px;padding:11px 17px;background:linear-gradient(110deg,var(--cyan),#4d9bff);color:#041426;font-weight:800;box-shadow:0 8px 24px #20d9f533}.btn.secondary{background:transparent;border:1px solid var(--line);color:var(--text);box-shadow:none}.btn.small{padding:8px 12px;font-size:13px}.btn:disabled{opacity:.55;cursor:not-allowed}
+.hero{padding:78px 0 65px;display:grid;grid-template-columns:1.2fr .8fr;gap:45px;align-items:center}.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.06;margin:13px 0 18px;letter-spacing:-2px}.hero h1 span{color:var(--cyan)}.hero p{max-width:590px;color:var(--muted);font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.hero-card{padding:25px;border:1px solid #2b5973;background:linear-gradient(145deg,#123453,#0b1c31);border-radius:24px;box-shadow:var(--shadow)}.orbit{height:130px;display:grid;place-items:center;font-size:68px;color:var(--cyan);text-shadow:0 0 35px #20d9f5}.hero-card h3{margin:0 0 5px}.hero-card p{font-size:14px;margin:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.stat{background:#071a2e;border:1px solid var(--line);padding:13px;border-radius:13px}.stat b{display:block;color:var(--cyan);font-size:20px}.stat span{font-size:11px;color:var(--muted)}
+section{padding:60px 0}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:25px}.section-head h2{font-size:clamp(27px,4vw,38px);margin:5px 0}.section-head p{color:var(--muted);margin:0;max-width:560px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:20px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#3287a8}.course-icon{font-size:30px}.card h3{margin:8px 0 5px}.card p{margin:0;color:var(--muted);font-size:14px}.tag{display:inline-block;margin-top:13px;color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.field{width:100%;background:#091a2d;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-width:0}.field::placeholder{color:#829bb1}.lesson-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.lesson-card{display:flex;flex-direction:column;gap:10px}.lesson-card .meta{font-size:12px;color:var(--cyan)}.lesson-card .bottom{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:auto}.empty{color:var(--muted);padding:20px;border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
+.notice{margin-top:13px;color:var(--muted);font-size:12px}.free-note{border:1px solid #28617b;background:#10324b;padding:17px;border-radius:14px;margin:18px 0;color:#dff8ff}.progress-wrap{background:#091a2d;border:1px solid var(--line);padding:18px;border-radius:15px;margin-top:18px}.progress-top{display:flex;justify-content:space-between;gap:10px;font-size:13px}.track{height:9px;border-radius:20px;background:#1b3046;overflow:hidden;margin-top:10px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .25s}
+.schedule{width:100%;border-collapse:collapse;background:var(--panel);border-radius:14px;overflow:hidden}.schedule th,.schedule td{text-align:left;padding:14px;border-bottom:1px solid var(--line);font-size:14px}.schedule th{color:var(--cyan);background:#102943}.schedule td{color:var(--muted)}
+.trial{background:linear-gradient(120deg,#103c5b,#102442);border:1px solid #28617b;border-radius:23px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:25px}.trial h2{margin:0 0 5px}.trial p{margin:0;color:var(--muted)}.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-weight:700}.faq details p{color:var(--muted);margin-bottom:0}
+footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:#000c;display:none;place-items:center;padding:18px;z-index:50;overflow:auto}.modal.show{display:grid}.modal-box{width:min(560px,100%);max-height:92vh;overflow:auto;background:#0d2038;border:1px solid #32617e;border-radius:18px;padding:24px;box-shadow:var(--shadow)}.modal-box h3{margin-top:0}.close{float:right;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 10px}.modal-box p{color:var(--muted)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#d9fbff;color:#061426;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:700;display:none;z-index:70;max-width:90%;text-align:center}
+.auth-tabs{display:flex;gap:8px;margin:15px 0}.auth-tabs button{flex:1}.auth-tabs .active{border-color:var(--cyan);color:var(--cyan);background:#12324a}.form-stack{display:grid;gap:12px}.form-stack label{font-size:13px;color:var(--muted)}.form-stack label input{margin-top:5px}.muted{color:var(--muted)}.hidden{display:none!important}.auth-status{font-size:13px;color:var(--muted);margin:8px 0}.divider{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:5px 0}.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}
+.dashboard-top{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}.dashboard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.metric{background:#091a2d;border:1px solid var(--line);border-radius:14px;padding:17px}.metric b{font-size:25px;color:var(--cyan);display:block}.metric span{font-size:12px;color:var(--muted)}
+.reader{max-width:850px;margin:0 auto;background:#0d2038;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,42px)}.reader h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:10px 0 20px}.reader h2{color:var(--cyan);margin-top:30px}.reader p,.reader li{color:#d4e3ef;font-size:16px}.reader .callout{background:#102943;border-left:4px solid var(--cyan);padding:15px 18px;border-radius:8px;margin:20px 0}.reader-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px}.reader-meta{color:var(--muted);font-size:13px}.reader-content{min-height:300px}
+.course-figure{margin:26px auto;padding:16px;background:#091a2d;border:1px solid #31506c;border-radius:15px;max-width:680px;text-align:center}
+.course-figure svg,.course-figure img{display:block;width:100%;max-height:260px;object-fit:contain;margin:auto}
+.course-figure figcaption{color:#b8ccdc;font-size:13px;margin-top:12px;font-weight:600}
+.figure-label{display:inline-block;color:var(--cyan);font-size:11px;letter-spacing:1.3px;font-weight:800;margin-bottom:10px}
+.reader .figure-intro{color:#d4e3ef;font-size:16px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.lesson-grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding-top:55px}.hero-card{max-width:520px}.links{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 4%;background:#071426;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu-btn{display:block}}
+@media(max-width:560px){section{padding:45px 0}.grid,.lesson-grid,.dashboard-grid{grid-template-columns:1fr}.section-head{display:block}.trial{display:block;padding:25px}.trial .btn{margin-top:17px}.schedule th,.schedule td{padding:10px 7px;font-size:12px}.stats{gap:7px}.stat{padding:10px}.hero h1{letter-spacing:-1px}.brand{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#home"><span class="brand-mark">H</span><span>HIQUEAN TECH ACADEMY</span></a>
+  <nav class="links" id="navLinks"><a href="#courses">Courses</a><a href="#lessons">Free written lessons</a><a href="#live">Live classes</a><a href="#about">About</a><a href="#faq">FAQ</a><button class="btn small" id="accountNav">Login / Sign up</button></nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+</div></header>
+
+<main id="home">
+  <div class="wrap hero">
+    <div><div class="eyebrow">LEARN • BUILD • INNOVATE</div>
+      <h1>Build skills for a <span>future-ready</span> world.</h1>
+      <p>Explore robotics, electronics, science and mathematics through clear lessons and practical learning.</p>
+      <div class="actions"><a class="btn" href="#courses">Explore courses</a><a class="btn secondary" href="#lessons">Browse written courses</a></div>
+    </div>
+    <div class="hero-card"><div class="orbit">⌘</div><h3>Curiosity becomes creation.</h3><p>Start with an idea. Understand how it works. Build something of your own.</p>
+      <div class="stats"><div class="stat"><b>100%</b><span>Written courses free</span></div><div class="stat"><b>24/7</b><span>Read anytime</span></div><div class="stat"><b>∞</b><span>Revisit lessons</span></div></div>
+    </div>
+  </div>
+
+  <section id="courses"><div class="wrap"><div class="section-head"><div><div class="eyebrow">WHAT YOU CAN LEARN</div><h2>Explore learning areas</h2></div><p>Build strong foundations and discover how technology connects with the world.</p></div>
+    <div class="grid">
+      <article class="card"><div class="course-icon">🤖</div><h3>Robotics</h3><p>Discover sensors, motors, microcontrollers and the basics of building robots.</p><span class="tag">CREATE & EXPLORE</span></article>
+      <article class="card"><div class="course-icon">🔌</div><h3>Electronics</h3><p>Understand circuits, components, LEDs and how electronic projects work.</p><span class="tag">LEARN BY BUILDING</span></article>
+      <article class="card"><div class="course-icon">🔬</div><h3>Science</h3><p>Explore everyday science through simple explanations and demonstrations.</p><span class="tag">ASK WHY</span></article>
+      <article class="card"><div class="course-icon">📐</div><h3>Mathematics</h3><p>Strengthen number skills, logical thinking and problem-solving.</p><span class="tag">THINK CLEARLY</span></article>
+    </div>
+  </div></section>
+
+  <section id="lessons"><div class="wrap"><div class="section-head"><div><div class="eyebrow">FREE WRITTEN LEARNING LIBRARY</div><h2>Learn at your own pace</h2></div><p>Every written course on this platform is free. Sign in to read lessons and save your learning progress.</p></div>
+    <div class="free-note"><strong>Our promise: Written courses are free for everyone, permanently.</strong><br>No subscription or payment is required to read them. A free account is required to access the lesson library and save progress.</div>
+    <div class="toolbar"><input class="field" id="searchInput" type="search" placeholder="Search courses and lessons…"><select class="field" id="subjectFilter"><option value="all">All subjects</option><option>Electronics</option><option>Robotics</option><option>Science</option><option>Mathematics</option></select></div>
+    <div class="lesson-grid" id="lessonGrid"></div>
+    <div class="progress-wrap"><div class="progress-top"><strong>Your learning progress</strong><span id="progressText">Sign in to sync your progress</span></div><div class="track"><div class="fill" id="progressFill"></div></div><p class="notice">Your progress is linked to your account when you are signed in.</p></div>
+  </div></section>
+
+  <section id="dashboardSection" class="hidden"><div class="wrap">
+    <div class="dashboard-top"><div><div class="eyebrow">YOUR LEARNING SPACE</div><h2 id="welcomeTitle">Student dashboard</h2><p class="muted" id="userEmail"></p></div><button class="btn secondary small" id="logoutBtn">Sign out</button></div>
+    <div class="dashboard-grid"><div class="metric"><b id="completedCount">0</b><span>Lessons completed</span></div><div class="metric"><b id="savedCount">0</b><span>Saved lessons</span></div><div class="metric"><b>Free</b><span>Written course access</span></div></div>
+    <div class="actions"><button class="btn small" id="continueLearning">Continue learning</button></div>
+  </div></section>
+
+  <section id="live"><div class="wrap"><div class="section-head"><div><div class="eyebrow">LEARN TOGETHER</div><h2>Weekly live-class timetable</h2></div><p>Example timetable layout. Actual class timings and meeting links will be announced by the academy.</p></div>
+    <div style="overflow-x:auto"><table class="schedule"><thead><tr><th>Day</th><th>Subject</th><th>Class group</th><th>Time</th></tr></thead><tbody>
+      <tr><td>Monday</td><td>Robotics</td><td>Classes 5–7</td><td>To be announced</td></tr><tr><td>Wednesday</td><td>Electronics</td><td>Classes 5–7</td><td>To be announced</td></tr><tr><td>Friday</td><td>Science</td><td>Classes 1–4</td><td>To be announced</td></tr><tr><td>Saturday</td><td>Mathematics</td><td>Classes 1–7</td><td>To be announced</td></tr>
+    </tbody></table></div><p class="notice">These are sample entries, not confirmed sessions. Private Google Meet links should be shared directly with families.</p>
+  </div></section>
+
+  <section id="about"><div class="wrap"><div class="section-head"><div><div class="eyebrow">ABOUT THE ACADEMY</div><h2>Learn • Build • Innovate</h2></div></div><div class="card"><p>Hiquean Tech Academy is a learning project focused on making technology and core subjects easier to understand. Our written courses are free, and our goal is to help learners build curiosity, confidence and practical problem-solving skills.</p></div></div></section>
+  <section id="faq"><div class="wrap faq"><div class="eyebrow">NEED TO KNOW</div><h2>Frequently asked questions</h2>
+    <details><summary>Are written courses free?</summary><p>Yes. All written courses are free to read, with no subscription or payment. A free account is required to access the reading library.</p></details>
+    <details><summary>Why do I need an account?</summary><p>Your account lets the academy save your completed lessons and bookmarks so you can continue learning later.</p></details>
+    <details><summary>Which sign-in methods are available?</summary><p>Google sign-in, email and password, and mobile number with an SMS verification code. These methods work after the academy administrator configures Firebase.</p></details>
+    <details><summary>Are live classes available now?</summary><p>The timetable is a sample. Actual sessions and private meeting links will be announced by the academy.</p></details>
+  </div></section>
+</main>
+
+<section id="readerSection" class="hidden"><div class="wrap">
+  <button class="btn secondary small" id="backToLibrary">← Back to course library</button>
+  <article class="reader" style="margin-top:18px">
+    <div class="eyebrow" id="readerSubject">WRITTEN COURSE</div><div class="reader-meta" id="readerNumber"></div>
+    <h1 id="readerTitle"></h1>
+    <div class="reader-content" id="readerContent"></div>
+    <div class="reader-nav"><button class="btn secondary small" id="previousLesson">← Previous</button><button class="btn small" id="markComplete">Mark as completed</button><button class="btn small" id="nextLesson">Next lesson →</button></div>
+    <p class="notice" id="readerProgress"></p>
+  </article>
+</div></section>
+
+<footer><div class="wrap foot"><div><strong>HIQUEAN TECH ACADEMY</strong><br>LEARN • BUILD • INNOVATE</div><div>© <span id="year"></span> Hiquean Tech Academy<br><a href="#home">Back to top ↑</a></div></div></footer>
+
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modal-box">
+  <button class="close" id="closeAuth">Close ✕</button><div class="eyebrow">YOUR LEARNING ACCOUNT</div><h3 id="authTitle">Sign in or create an account</h3>
+  <p>Make a free account to access written courses and keep your progress synced.</p>
+  <button class="btn" id="googleBtn" style="width:100%">Continue with Google</button>
+  <div class="divider">OR USE EMAIL</div>
+  <div class="auth-tabs"><button class="btn secondary small active" id="loginTab">Login</button><button class="btn secondary small" id="signupTab">Sign up</button></div>
+  <form class="form-stack" id="emailForm">
+    <label id="nameLabel" class="hidden">Your name<input class="field" id="displayName" autocomplete="name" placeholder="Your name"></label>
+    <label>Email address<input class="field" id="emailInput" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+    <label>Password<input class="field" id="passwordInput" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters"></label>
+    <button class="btn" id="emailSubmit" type="submit">Login with email</button>
+  </form>
+  <div class="divider">OR USE MOBILE OTP</div>
+  <div class="form-stack">
+    <label>Mobile number with country code<input class="field" id="phoneInput" type="tel" autocomplete="tel" placeholder="+919876543210"></label>
+    <div id="recaptcha-container"></div>
+    <button class="btn secondary" id="sendOtpBtn">Send OTP</button>
+    <label id="otpLabel" class="hidden">Verification code<input class="field" id="otpInput" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter SMS code"></label>
+    <button class="btn hidden" id="verifyOtpBtn">Verify and sign in</button>
+  </div>
+  <p class="auth-status" id="authStatus" role="status">Your account is free. Never share your password or OTP with anyone.</p>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, arrayUnion, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+/* IMPORTANT: Replace every placeholder below with the configuration from your own Firebase web app. */
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const firebaseReady = Object.values(firebaseConfig).every(v => v && !String(v).includes("YOUR_"));
+let auth = null, db = null, confirmationResult = null, recaptchaVerifier = null, currentUser = null;
+if (firebaseReady) {
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+} else {
+  console.warn("Firebase is not configured yet. Add your Firebase web app config to enable accounts.");
+}
+
+const lessons = [
+ {id:"e-resistor",title:"Introduction to Resistors",subject:"Electronics",course:"Basic Electronics",level:"Beginner",content:`
+  <p class="figure-intro">In this chapter, we will learn what a resistor is, why it is used and how to recognise one in an electronic circuit.</p>
+  <h2>1.1 What is a resistor?</h2>
+  <p>A <strong>resistor</strong> is a passive electronic component that opposes the flow of electric current. It is used to control how much current flows through a circuit.</p>
+  <p>Look at the component shown in Figure 1.2. This is a typical fixed resistor. It has a small body, two metal leads and coloured bands printed around its body.</p>
+  <figure class="course-figure" role="group" aria-label="Figure 1.2: Illustration of a typical fixed resistor with coloured bands and two metal leads">
+   <span class="figure-label">FIGURE 1.2</span>
+   <svg viewBox="0 0 680 230" role="img" aria-labelledby="resistorFigTitle resistorFigDesc" xmlns="http://www.w3.org/2000/svg">
+    <title id="resistorFigTitle">A typical fixed resistor</title><desc id="resistorFigDesc">A beige cylindrical resistor with four coloured identification bands and two metal wire leads.</desc>
+    <defs><linearGradient id="leadMetal" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f4f7fa"/><stop offset=".45" stop-color="#8999a8"/><stop offset="1" stop-color="#e0e7ed"/></linearGradient><linearGradient id="resBody" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff0c9"/><stop offset=".48" stop-color="#d9bd8b"/><stop offset="1" stop-color="#a98c5e"/></linearGradient></defs>
+    <path d="M25 116 H210 M470 116 H655" stroke="url(#leadMetal)" stroke-width="9" stroke-linecap="round"/>
+    <rect x="190" y="72" width="300" height="88" rx="42" fill="url(#resBody)" stroke="#8c744f" stroke-width="2"/>
+    <path d="M250 74 Q242 116 250 158" stroke="#8b2e20" stroke-width="15"/><path d="M302 73 Q294 116 302 159" stroke="#d8a62b" stroke-width="15"/><path d="M354 73 Q346 116 354 159" stroke="#252b34" stroke-width="15"/><path d="M425 75 Q417 116 425 157" stroke="#b36a35" stroke-width="13"/>
+    <path d="M210 49 L210 24 M470 49 L470 24" stroke="#20d9f5" stroke-width="2"/><text x="340" y="24" text-anchor="middle" fill="#20d9f5" font-size="15" font-weight="700">COLOURED BANDS</text>
+    <path d="M95 145 L95 190 L170 190" stroke="#a8bfd2" stroke-width="2" fill="none"/><text x="174" y="195" fill="#edf7ff" font-size="14">Metal lead</text>
+    <path d="M585 145 L585 190 L510 190" stroke="#a8bfd2" stroke-width="2" fill="none"/><text x="506" y="195" text-anchor="end" fill="#edf7ff" font-size="14">Metal lead</text>
+   </svg>
+   <figcaption>Figure 1.2 – A typical fixed resistor with coloured identification bands.</figcaption>
+  </figure>
+  <h2>1.2 Main parts of a resistor</h2>
+  <ul><li><strong>Body:</strong> The insulated outer part that holds the resistor element.</li><li><strong>Metal leads:</strong> The two wires used to connect the resistor into a circuit.</li><li><strong>Colour bands:</strong> Markings used to identify the resistance value and tolerance on many through-hole resistors.</li></ul>
+  <h2>1.3 Why are resistors used?</h2><ul><li>To limit current and help protect components such as LEDs.</li><li>To divide voltage between parts of a circuit.</li><li>To set or control signals in electronic circuits.</li></ul>
+  <h2>1.4 Unit of resistance</h2><p>Electrical resistance is measured in <strong>ohms</strong>, represented by the symbol <strong>Ω</strong>. The letter <strong>R</strong> is commonly used to represent resistance in circuit diagrams.</p>
+  <div class="callout"><strong>Remember:</strong> A resistor opposes current; it does not normally stop all current from flowing.</div>
+  <h2>1.5 Resistors and LEDs</h2><p>An LED can be damaged if too much current flows through it. A correctly selected series resistor helps limit the current. The resistor value depends on the supply voltage, the LED's forward voltage and the desired current.</p>
+  <h2>1.6 Where are resistors found?</h2><p>Resistors are used in LED circuits, chargers, computers, televisions, toys, sensors and countless other electronic devices.</p>
+  <h2>1.7 Quick recap</h2><ul><li>Resistors are passive components.</li><li>They oppose the flow of current.</li><li>Resistance is measured in ohms (Ω).</li><li>They help circuits work within safe electrical limits.</li></ul>
+  <div class="callout"><strong>Safety:</strong> For beginner experiments, use a low-voltage battery pack or a suitable USB-powered learning circuit. Never experiment with household mains electricity.</div>
+ `},
+ {id:"e-circuit",title:"Introduction to Electric Circuits",subject:"Electronics",course:"Basic Electronics",level:"Beginner",content:`
+  <p>An <strong>electric circuit</strong> is a complete path through which electric current can flow. A simple learning circuit may contain a power source, connecting wires and a component such as an LED.</p>
+  <h2>1. Main parts of a simple circuit</h2><ul><li><strong>Power source:</strong> supplies electrical energy.</li><li><strong>Conductors:</strong> provide a path for current.</li><li><strong>Load:</strong> uses electrical energy, such as an LED.</li><li><strong>Switch:</strong> opens or closes the path.</li></ul>
+  <h2>2. Open and closed circuits</h2><p>A closed circuit has a complete path, so current can flow. An open circuit has a break in the path, so current cannot flow around the circuit.</p>
+  <div class="callout"><strong>Remember:</strong> A circuit needs a complete path for current to flow continuously.</div>
+  <h2>3. Circuit safety</h2><p>Start with low-voltage educational kits. Check component polarity and ratings, and never connect a beginner circuit directly to a wall outlet.</p>
+ `},
+ {id:"e-led",title:"LEDs and Their Uses",subject:"Electronics",course:"Basic Electronics",level:"Beginner",content:`
+  <p>An <strong>LED</strong> (light-emitting diode) is an electronic component that produces light when current flows through it in the correct direction.</p>
+  <h2>1. LED polarity</h2><p>Most ordinary through-hole LEDs have two leads. The anode is the positive side and the cathode is the negative side. The longer lead is often the anode on a new LED, but check the component markings when possible.</p>
+  <h2>2. Why use a resistor?</h2><p>An LED usually needs a current-limiting resistor in a simple voltage-driven circuit. The resistor helps prevent excessive current.</p>
+  <h2>3. Common uses</h2><ul><li>Indicator lights on electronic devices.</li><li>Displays and lighting.</li><li>Status indicators in robotics projects.</li><li>Decorative and signal lighting.</li></ul>
+  <div class="callout"><strong>Remember:</strong> Use a suitable resistor with a standard LED unless the module already includes current limiting.</div>
+ `},
+ {id:"r-robot",title:"What Is a Robot?",subject:"Robotics",course:"Robotics Fundamentals",level:"Beginner",content:`
+  <p>A <strong>robot</strong> is a machine that can carry out tasks automatically or with some level of human control. Robots use a combination of mechanical parts, electronics and instructions.</p>
+  <h2>1. Common parts of a robot</h2><ul><li><strong>Controller:</strong> processes instructions.</li><li><strong>Sensors:</strong> collect information from the surroundings.</li><li><strong>Actuators:</strong> create movement or another action.</li><li><strong>Power source:</strong> supplies energy.</li></ul>
+  <h2>2. Examples</h2><p>Robots are used in factories, hospitals, research laboratories, agriculture and space exploration. A small obstacle-avoiding car is a useful beginner project.</p>
+  <div class="callout"><strong>Think about it:</strong> A sensor helps a robot detect information; the controller decides what to do with that information.</div>
+ `},
+ {id:"r-sensor",title:"What Is a Sensor?",subject:"Robotics",course:"Robotics Fundamentals",level:"Beginner",content:`
+  <p>A <strong>sensor</strong> is a device that detects a physical condition or change and provides information that an electronic system can use.</p>
+  <h2>1. Examples of sensors</h2><ul><li>Ultrasonic sensor: measures distance.</li><li>Temperature sensor: measures temperature.</li><li>Light sensor: detects light levels.</li><li>Motion sensor: detects movement.</li></ul>
+  <h2>2. Sensors in robotics</h2><p>A robot can use sensor information to respond to its surroundings. For example, a distance sensor can help a small robot detect an obstacle.</p>
+  <div class="callout"><strong>Remember:</strong> Sensors are like the input devices of a robot. They help it gather information.</div>
+ `},
+ {id:"s-matter",title:"States of Matter",subject:"Science",course:"Science Foundations",level:"Beginner",content:`
+  <p>Matter is anything that has mass and occupies space. Three familiar states of matter are solid, liquid and gas.</p>
+  <h2>1. Solids</h2><p>Solids have a definite shape and a definite volume. Examples include a book, a stone and ice.</p>
+  <h2>2. Liquids</h2><p>Liquids have a definite volume but take the shape of their container. Examples include water and cooking oil.</p>
+  <h2>3. Gases</h2><p>Gases do not have a fixed shape or volume. They spread out to fill the space available. Air is a mixture of gases.</p>
+  <div class="callout"><strong>Remember:</strong> Heating or cooling can cause many materials to change from one state to another.</div>
+ `},
+ {id:"m-patterns",title:"Patterns and Logical Thinking",subject:"Mathematics",course:"Mathematics Foundations",level:"Beginner",content:`
+  <p>A <strong>pattern</strong> is a sequence that follows a rule. Finding the rule helps us predict what comes next.</p>
+  <h2>1. Number patterns</h2><p>Consider 2, 4, 6, 8. Each number increases by 2, so the next number is 10.</p>
+  <h2>2. Shape patterns</h2><p>A repeating pattern might use a circle, square, circle, square. The same order repeats.</p>
+  <h2>3. Why are patterns useful?</h2><p>Patterns help develop logical thinking and are important in mathematics, coding and problem-solving.</p>
+  <div class="callout"><strong>Try it:</strong> Find the rule in 5, 10, 15, 20. What number comes next?</div>
+ `}
+];
+
+const $ = id => document.getElementById(id);
+const grid = $("lessonGrid"), toast = $("toast");
+let activeLesson = null, activeIndex = -1, completed = new Set(), saved = new Set(), authMode = "login";
+function showToast(msg){toast.textContent=msg;toast.style.display="block";setTimeout(()=>toast.style.display="none",2600)}
+function showAuth(message=""){ $("authModal").classList.add("show"); $("authStatus").textContent=message || (firebaseReady ? "Choose a sign-in method. Your account is free." : "Firebase setup is not finished. Add your Firebase configuration first."); }
+function closeAuth(){ $("authModal").classList.remove("show"); }
+function setAuthStatus(message){$("authStatus").textContent=message;}
+function setAuthMode(mode){authMode=mode;$("loginTab").classList.toggle("active",mode==="login");$("signupTab").classList.toggle("active",mode==="signup");$("nameLabel").classList.toggle("hidden",mode!=="signup");$("emailSubmit").textContent=mode==="signup"?"Create free account":"Login with email";$("passwordInput").autocomplete=mode==="signup"?"new-password":"current-password";setAuthStatus(mode==="signup"?"Create your free student account.":"Sign in to continue learning.");}
+function renderLessons(){
+ const q=$("searchInput").value.toLowerCase().trim(), s=$("subjectFilter").value;
+ const items=lessons.map((x,i)=>({...x,index:i})).filter(x=>(x.title+" "+x.course+" "+x.subject+" "+x.content.replace(/<[^>]*>/g," ")).toLowerCase().includes(q)&&(s==="all"||x.subject===s));
+ grid.innerHTML="";
+ if(!items.length){grid.innerHTML='<div class="empty">No matching lessons. Try another search or subject.</div>';return;}
+ items.forEach(x=>{
+  const card=document.createElement("article");card.className="card lesson-card";
+  const isDone=completed.has(x.id);
+  card.innerHTML=`<div class="meta">${x.subject} · ${x.level}</div><h3>${x.title}</h3><p>${x.course} · Free written lesson</p><div class="bottom"><button class="btn small" data-lesson="${x.id}">${isDone?"Review lesson":"Read lesson"}</button><span class="tag">${isDone?"✓ COMPLETED":"FREE"}</span></div>`;
+  grid.appendChild(card);
+ });
+}
+function updateProgress(){
+ $("progressText").textContent=currentUser?`${completed.size} of ${lessons.length} completed`:"Sign in to sync your progress";
+ $("progressFill").style.width=currentUser?`${completed.size/lessons.length*100}%`:"0%";
+ $("completedCount").textContent=completed.size;$("savedCount").textContent=saved.size;
+}
+async function loadStudentData(user){
+ completed=new Set();saved=new Set();
+ if(db){try{const snap=await getDoc(doc(db,"students",user.uid));if(snap.exists()){const d=snap.data();completed=new Set(d.completedLessons||[]);saved=new Set(d.savedLessons||[]);}else{await setDoc(doc(db,"students",user.uid),{displayName:user.displayName||"",email:user.email||"",createdAt:serverTimestamp(),completedLessons:[],savedLessons:[]});}}catch(e){console.error(e);showToast("Signed in, but student data could not load. Check Firestore rules.");}}
+ updateProgress();renderLessons();
+}
+async function saveStudentData(){
+ if(!currentUser||!db)return;
+ try{await setDoc(doc(db,"students",currentUser.uid),{displayName:currentUser.displayName||"",email:currentUser.email||"",completedLessons:[...completed],savedLessons:[...saved],updatedAt:serverTimestamp()},{merge:true});updateProgress();}
+ catch(e){console.error(e);showToast("Could not save progress. Check your Firestore setup.");}
+}
+function openReader(id){
+ if(!currentUser){showAuth("Please sign in or create a free account to read the written courses.");return;}
+ const i=lessons.findIndex(x=>x.id===id);if(i<0)return;activeIndex=i;activeLesson=lessons[i];
+ $("readerSubject").textContent=`${activeLesson.course.toUpperCase()} · ${activeLesson.subject.toUpperCase()}`;
+ $("readerNumber").textContent=`LESSON ${i+1} OF ${lessons.length} · ${activeLesson.level}`;
+ $("readerTitle").textContent=activeLesson.title;$("readerContent").innerHTML=activeLesson.content;
+ $("markComplete").textContent=completed.has(id)?"Completed ✓":"Mark as completed";
+ $("readerProgress").textContent="Your progress is saved to your student account.";
+ $("readerSection").classList.remove("hidden");$("home").classList.add("hidden");$("dashboardSection").classList.add("hidden");window.scrollTo(0,0);
+ $("previousLesson").disabled=i===0;$("nextLesson").disabled=i===lessons.length-1;
+}
+function backToLibrary(){$("readerSection").classList.add("hidden");$("home").classList.remove("hidden");if(currentUser)$("dashboardSection").classList.remove("hidden");window.location.hash="lessons";renderLessons();window.scrollTo(0,0);}
+grid.addEventListener("click",e=>{const b=e.target.closest("[data-lesson]");if(b)openReader(b.dataset.lesson);});
+$("searchInput").addEventListener("input",renderLessons);$("subjectFilter").addEventListener("change",renderLessons);
+$("accountNav").addEventListener("click",()=>currentUser?($("dashboardSection").scrollIntoView({behavior:"smooth"})):showAuth());
+$("closeAuth").addEventListener("click",closeAuth);$("authModal").addEventListener("click",e=>{if(e.target.id==="authModal")closeAuth();});
+$("loginTab").addEventListener("click",()=>setAuthMode("login"));$("signupTab").addEventListener("click",()=>setAuthMode("signup"));
+$("emailForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!auth){setAuthStatus("Firebase is not configured yet. Complete the setup instructions first.");return;}
+ const email=$("emailInput").value.trim(),password=$("passwordInput").value;
+ $("emailSubmit").disabled=true;
+ try{
+  if(authMode==="signup"){const cred=await createUserWithEmailAndPassword(auth,email,password);const name=$("displayName").value.trim();if(name)await updateProfile(cred.user,{displayName:name});}
+  else await signInWithEmailAndPassword(auth,email,password);
+  closeAuth();showToast("You are signed in.");
+ }catch(err){setAuthStatus(err.message);}
+ finally{$("emailSubmit").disabled=false;}
+});
+$("googleBtn").addEventListener("click",async()=>{
+ if(!auth){setAuthStatus("Firebase is not configured yet.");return;}
+ try{await signInWithPopup(auth,new GoogleAuthProvider());closeAuth();showToast("Google sign-in successful.");}
+ catch(e){setAuthStatus(e.message);}
+});
+$("sendOtpBtn").addEventListener("click",async()=>{
+ if(!auth){setAuthStatus("Firebase is not configured yet.");return;}
+ const phone=$("phoneInput").value.trim();
+ if(!/^\+[1-9]\d{7,14}$/.test(phone)){setAuthStatus("Enter a valid number with country code, for example +91XXXXXXXXXX.");return;}
+ try{
+  $("sendOtpBtn").disabled=true;
+  if(!recaptchaVerifier)recaptchaVerifier=new RecaptchaVerifier(auth,"recaptcha-container",{size:"normal"});
+  confirmationResult=await signInWithPhoneNumber(auth,phone,recaptchaVerifier);
+  $("otpLabel").classList.remove("hidden");$("verifyOtpBtn").classList.remove("hidden");
+  setAuthStatus("OTP sent. Check your phone and enter the verification code.");
+ }catch(e){setAuthStatus(e.message);if(recaptchaVerifier){try{await recaptchaVerifier.clear();}catch(_){}recaptchaVerifier=null;}}
+ finally{$("sendOtpBtn").disabled=false;}
+});
+$("verifyOtpBtn").addEventListener("click",async()=>{
+ if(!confirmationResult){setAuthStatus("Request an OTP first.");return;}
+ try{await confirmationResult.confirm($("otpInput").value.trim());closeAuth();showToast("Mobile number verified.");}
+ catch(e){setAuthStatus("Verification failed: "+e.message);}
+});
+$("logoutBtn").addEventListener("click",async()=>{if(auth)await signOut(auth);$("dashboardSection").classList.add("hidden");showToast("You have signed out.");});
+$("backToLibrary").addEventListener("click",backToLibrary);
+$("markComplete").addEventListener("click",async()=>{
+ if(!activeLesson)return;
+ if(completed.has(activeLesson.id))completed.delete(activeLesson.id);else completed.add(activeLesson.id);
+ await saveStudentData();$("markComplete").textContent=completed.has(activeLesson.id)?"Completed ✓":"Mark as completed";renderLessons();showToast("Learning progress updated.");
+});
+$("previousLesson").addEventListener("click",()=>{if(activeIndex>0)openReader(lessons[activeIndex-1].id);});
+$("nextLesson").addEventListener("click",()=>{if(activeIndex<lessons.length-1)openReader(lessons[activeIndex+1].id);});
+$("continueLearning").addEventListener("click",()=>{const next=lessons.find(x=>!completed.has(x.id))||lessons[0];openReader(next.id);});
+$("menuBtn").addEventListener("click",()=>$("navLinks").classList.toggle("open"));
+document.querySelectorAll("#navLinks a").forEach(a=>a.addEventListener("click",()=>$("navLinks").classList.remove("open")));
+$("year").textContent=new Date().getFullYear();
+renderLessons();updateProgress();setAuthMode("login");
+
+if(firebaseReady){
+ onAuthStateChanged(auth,async user=>{
+  currentUser=user;
+  if(user){
+   $("dashboardSection").classList.remove("hidden");$("welcomeTitle").textContent=`Welcome, ${user.displayName||"Student"}!`;
+   $("userEmail").textContent=user.email||user.phoneNumber||"Signed-in student";
+   await loadStudentData(user);
+  }else{
+   $("dashboardSection").classList.add("hidden");completed=new Set();saved=new Set();updateProgress();renderLessons();
+  }
+ });
+} else {
+ $("accountNav").addEventListener("click",()=>showAuth("Before sign-in can work, connect a Firebase project and paste its web app configuration into this file."));
+}
+</script>
+</body>
+</html>
